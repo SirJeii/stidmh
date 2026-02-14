@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug My Heart: 30 Tasks of Terror 💔</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        :root { --main-color: #be185d; }
+        body { background-color: #fce7f3; font-family: sans-serif; min-height: 100vh; margin: 0; display: flex; flex-direction: column; align-items: center; }
+
+        /* Task 4 & 5: Overlay Blocking & Z-Index */
+        .cupid-overlay {
+            position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+            background: radial-gradient(circle, #fbcfe8 10%, transparent 10%);
+            background-size: 30px 30px; opacity: 0.3; z-index: 99; pointer-events: auto;
+        }
+
+        /* Task 12: Margin Collapse (Parent has no padding/border) */
+        .container { position: relative; z-index: 10; text-align: center; max-width: 500px; margin-top: 0; }
+
+        /* Task 1 & 2: Heart Logic */
+        .heart-container { position: relative; width: 100px; height: 100px; margin: 2rem auto; }
+        .heart-part { 
+            display: inline; /* BUG 1 */
+            position: absolute; width: 50px; height: 80px; 
+            background-color: #e11d48; border-radius: 50px 50px 0 0; 
+        }
+        .heart-left { transform: rotate(-45deg); left: 15px; transform-origin: 100% 100%; }
+        .heart-right { transform: rotate(45deg); left: 45px; top: -20px; transform-origin: 0% 100%; } /* BUG 2 */
+
+        /* Task 3: Letter Overflow */
+        .letter-card {
+            background: white; width: 300px; height: 100px; /* BUG 3 */
+            padding: 20px; border-radius: 15px; border: 2px dashed #f9a8d4;
+            margin: 20px auto; text-align: left; box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* Task 6: Grid Deficit */
+        .gift-gallery { display: grid; gap: 5px; margin: 10px 0; } /* BUG 6 */
+        .gift-item { background: #f472b6; color: white; padding: 5px; border-radius: 4px; font-size: 0.7rem; }
+
+        /* Task 7: Center Label */
+        .secret-label { 
+            position: absolute; left: 50%; transform: translateX(50%); /* BUG 7 */
+            white-space: nowrap; font-weight: bold; color: var(--main-color);
+        }
+
+        /* Task 8: Flexbox Fail */
+        .footer-socials { display: flex; width: 100%; border-top: 1px solid #f9a8d4; margin-top: 20px; padding: 10px; } /* BUG 8 */
+
+        /* Task 9: Specificity Trap */
+        .hint-text { color: transparent !important; font-size: 0.8rem; margin-top: 5px; } 
+
+        /* Task 10: Box Sizing */
+        input { width: 100%; padding: 15px; border: 2px solid var(--main-color); border-radius: 8px; margin-bottom: 5px; }
+
+        /* Task 11: Hidden Scroll */
+        .modal-terms { width: 250px; height: 80px; background: #fff; border: 1px solid #ccc; overflow: hidden; font-size: 0.6rem; margin: 10px auto; padding: 5px; }
+
+        /* Task 13: Aspect Ratio Squish */
+        .avatar { width: 50px; height: 50px; border-radius: 50%; object-fit: fill; border: 2px solid #be185d; margin: 0 auto; display: block; } /* BUG 13 (object-fit should be cover) */
+
+        /* Task 14: Font Face Fail */
+        @font-face { font-family: 'LoveFont'; src: url('broken-link.woff'); } 
+        h1 { font-family: 'LoveFont', 'Times New Roman'; } /* BUG 14 (Fallback is ugly) */
+
+        .btn {
+            background: var(--main-color); color: white; padding: 12px 25px;
+            border-radius: 50px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cupid-overlay"></div>
+
+    <div class="container">
+        <!-- Task 13 Image -->
+        <img src="https://via.placeholder.com/150x50" class="avatar" alt="User">
+        
+        <h1 class="text-3xl font-bold text-pink-700 mt-5">30 Tasks of Terror 💔</h1>
+        
+        <div class="heart-container" id="heart">
+            <div class="heart-part heart-left"></div>
+            <div class="heart-part heart-right"></div>
+        </div>
+
+        <div class="letter-card">
+            <p>Dearest Dev, I have so many bugs to report that this card cannot possibly contain them all. I am overflowing with errors, warnings, and unhandled exceptions. Please expand my boundaries!</p>
+        </div>
+
+        <!-- Task 23: Event Delegation Target -->
+        <div class="gift-gallery" id="gift-list">
+            <div class="gift-item"><span>Task 1-10</span></div>
+            <div class="gift-item"><span>Task 11-20</span></div>
+            <div class="gift-item"><span>Task 21-30</span></div>
+        </div>
+
+        <div class="modal-terms">
+            TERMS OF LOVE: By debugging this heart, you agree to never use !important in production, to always comment your regex, and to never leave console logs in the build. [Scroll to see 50 more pages of terms...]
+        </div>
+
+        <div style="position: relative; height: 100px; margin: 30px 0;">
+            <label class="secret-label">Password is 'LOVE'</label>
+            <input type="text" id="code-input" placeholder="Type password..." />
+            <!-- Task 24: Regex Trap -->
+            <input type="text" id="email-input" placeholder="Enter email to verify..." />
+            <p class="hint-text">Hint: It rhymes with 'Glove'</p>
+        </div>
+
+        <!-- Task 26: Shadow DOM -->
+        <my-broken-button></my-broken-button>
+
+        <div id="capture-zone" style="padding: 10px;">
+            <button id="open-btn" class="btn">Break the Curse</button>
+        </div>
+
+        <div class="footer-socials">
+            <span>Help</span><span>Support</span><span>Exit</span>
+        </div>
+    </div>
+
+    <script>
+        // TASK 25: Memory Leak (Ticking time bomb)
+        setInterval(() => { console.log("System leaking love..."); }, 1000);
+
+        // TASK 28: Strict Mode Violation (Global leak)
+        leakedVar = "I am global and dangerous"; 
+
+        const btn = document.getElementById('open-btn');
+        const input = document.getElementById('code-input');
+
+        // TASK 15: Runaway Button
+        btn.addEventListener('mouseover', () => {
+            btn.style.position = 'fixed';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+        });
+
+        // TASK 18: Event Capture
+        document.getElementById('capture-zone').addEventListener('click', (e) => {
+            console.log("Captured!");
+            // e.stopPropagation(); // Hint: This might be active in spirit
+        }, true); 
+
+        // TASK 19: The Eraser
+        input.addEventListener('input', (e) => {
+            if (e.target.value.toLowerCase().includes('e')) {
+                // e.target.value = ""; 
+            }
+        });
+
+        // TASK 23: Bad Event Delegation
+        document.getElementById('gift-list').addEventListener('click', (e) => {
+            // BUG: Clicking the <span> inside the div returns undefined for className
+            console.log("Clicked gift: " + e.target.className); 
+        });
+
+        // TASK 26: Shadow DOM Setup
+        class BrokenButton extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+                // BUG: Button text is black on black because styling isn't applied inside Shadow DOM
+                this.shadowRoot.innerHTML = `<style>.btn-inner { background: #be185d; padding: 10px; color: black; }</style><button class="btn-inner">Shadow Button</button>`;
+            }
+        }
+        customElements.define('my-broken-button', BrokenButton);
+
+        btn.addEventListener('click', async () => {
+            // TASK 29: Floating Point Trap
+            const mathCheck = (0.1 + 0.2 === 0.3);
+
+            // TASK 24: Bad Regex (Rejects anything with @)
+            const email = document.getElementById('email-input').value;
+            const emailValid = /^[a-zA-Z0-9]+$/.test(email); // BUG: Forgot @ and .
+
+            try {
+                // TASK 16 & 17: Reference & Case
+                const val = document.getElementById('secret-code').value; 
+
+                // TASK 22: Async Race (Forgot await)
+                const serverCheck = fakeServerCall(); 
+
+                if (val === 'LOVE' && !mathCheck && emailValid && serverCheck) {
+                    // TASK 30: The False Gate
+                    if (false) {
+                        alert("Victory!");
+                    } else {
+                        console.log("The gate is closed logic-wise.");
+                    }
+                } else {
+                    alert("Access Denied or Validation Failed.");
+                }
+            } catch (err) {
+                console.error("Task 16 error: ", err);
+                alert("JS Error! Check the console.");
+            }
+        });
+
+        function fakeServerCall() {
+            return new Promise(resolve => setTimeout(() => resolve(true), 100));
+        }
+
+        // TASK 20: Closure Trap
+        for (var i = 0; i < 3; i++) {
+            setTimeout(() => {
+                console.log("Gift index processed: " + i); // Will always say 3
+            }, 100);
+        }
+
+        // TASK 27: Mutation Observer Sabotage
+        const observer = new MutationObserver((mutations) => {
+            mutations.forEach((m) => {
+                if (m.target.style.display === 'block') {
+                    // m.target.style.display = 'inline'; // Uncomment to enable sabotage
+                }
+            });
+        });
+        if(document.querySelector('.heart-part')) {
+            observer.observe(document.querySelector('.heart-part'), { attributes: true });
+        }
+        
+        // TASK 21: Null Reference (Queries non-existent element)
+        const ghostHeart = document.getElementById('heart-broken-part');
+        // ghostHeart.style.color = 'red'; // Uncaught TypeError if uncommented
+
+    </script>
+</body>
+</html>
